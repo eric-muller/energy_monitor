@@ -303,10 +303,10 @@ esp_err_t clear_energy_accumulators (httpd_req_t *request) {
     last_measurement.atm90e32 [a].phase [p].sum_RP = 0;
     last_measurement.atm90e32 [a].phase [p].sum_RN = 0;
     last_measurement.atm90e32 [a].phase [p].sum_S = 0;
-    last_measurement.atm90e32 [a].phase [i].sum_APF = 0;
-    last_measurement.atm90e32 [a].phase [i].sum_APH = 0;
-    last_measurement.atm90e32 [a].phase [i].sum_ANF = 0;
-    last_measurement.atm90e32 [a].phase [i].sum_ANH = 0; }
+    last_measurement.atm90e32 [a].phase [p].sum_APF = 0;
+    last_measurement.atm90e32 [a].phase [p].sum_APH = 0;
+    last_measurement.atm90e32 [a].phase [p].sum_ANF = 0;
+    last_measurement.atm90e32 [a].phase [p].sum_ANH = 0; }
 
   httpd_text_response (request, "done");
 
