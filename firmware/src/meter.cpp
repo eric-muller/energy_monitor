@@ -109,8 +109,8 @@ esp_err_t return_calibration (httpd_req_t *request, int circuit) {
 
   char buffer [1000];
   char *b = buffer;
-  b += sprintf (b, R"({"uOffset": %d, "uGain": %d, "iOffset": %d, "iGain": %d, "pOffset": %d, "qOffset": %d, "pqGain": %d, "phi": %d})",
-                c.uOffset, c.uGain, c.iOffset, c.iGain, c.pOffset, c.qOffset, c.pqGain, c.phi);
+  b += sprintf (b, R"({"uOffset": %d, "uGain": %d, "iOffset": %d, "iGain": %d, "pOffset": %d, "qOffset": %d, "pqGain": %d, "phi": %d, "pOffsetF": %d, "pGainF": %d })",
+                c.uOffset, c.uGain, c.iOffset, c.iGain, c.pOffset, c.qOffset, c.pqGain, c.phi, c.pOffsetF, c.pGainF);
 
   httpd_json_response (request, buffer);
 

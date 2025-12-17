@@ -269,26 +269,30 @@ double toEnergy (uint32_t v) {
 
 void Chip::getCalibration (int phase, Calibration *c)
 {
-  c->uOffset = getRegister16 (atm90e32::UoffsetA + phase*4);
-  c->uGain   = getRegister16 (atm90e32::UgainA + phase*4);
-  c->iOffset = getRegister16 (atm90e32::IoffsetA + phase*4);
-  c->iGain   = getRegister16 (atm90e32::IgainA + phase*4);
-  c->pOffset = getRegister16 (atm90e32::PoffsetA + phase*2);
-  c->qOffset = getRegister16 (atm90e32::QoffsetA + phase*2);
-  c->pqGain  = getRegister16 (atm90e32::PQGainA + phase*2);
-  c->phi     = getRegister16 (atm90e32::PhiA + phase*2);
-}
+  c->uOffset  = getRegister16 (atm90e32::UoffsetA + phase*4);
+  c->uGain    = getRegister16 (atm90e32::UgainA + phase*4);
+  c->iOffset  = getRegister16 (atm90e32::IoffsetA + phase*4);
+  c->iGain    = getRegister16 (atm90e32::IgainA + phase*4);
+  c->pOffset  = getRegister16 (atm90e32::PoffsetA + phase*2);
+  c->qOffset  = getRegister16 (atm90e32::QoffsetA + phase*2);
+  c->pqGain   = getRegister16 (atm90e32::PQGainA + phase*2);
+  c->phi      = getRegister16 (atm90e32::PhiA + phase*2);
+  c->pOffsetF = getRegister16 (atm90e32::POffsetAF + phase);
+  c->pGainF   = getRegister16 (atm90e32::PGainAF + phase);
+ }
 
 void Chip::setCalibration (int phase, Calibration *c)
 {
-  setRegister16 (atm90e32::UoffsetA + phase*4,  c->uOffset);
-  setRegister16 (atm90e32::UgainA   + phase*4,  c->uGain);
-  setRegister16 (atm90e32::IoffsetA + phase*4,  c->iOffset);
-  setRegister16 (atm90e32::IgainA   + phase*4,  c->iGain);
-  setRegister16 (atm90e32::PoffsetA + phase*2,  c->pOffset);
-  setRegister16 (atm90e32::QoffsetA + phase*2,  c->qOffset);
-  setRegister16 (atm90e32::PQGainA  + phase*2,  c->pqGain);
-  setRegister16 (atm90e32::PhiA     + phase*2,  c->phi);
+  setRegister16 (atm90e32::UoffsetA  + phase*4, c->uOffset);
+  setRegister16 (atm90e32::UgainA    + phase*4, c->uGain);
+  setRegister16 (atm90e32::IoffsetA  + phase*4, c->iOffset);
+  setRegister16 (atm90e32::IgainA    + phase*4, c->iGain);
+  setRegister16 (atm90e32::PoffsetA  + phase*2, c->pOffset);
+  setRegister16 (atm90e32::QoffsetA  + phase*2, c->qOffset);
+  setRegister16 (atm90e32::PQGainA   + phase*2, c->pqGain);
+  setRegister16 (atm90e32::PhiA      + phase*2, c->phi);
+  setRegister16 (atm90e32::POffsetAF + phase,   c->pOffsetF);
+  setRegister16 (atm90e32::PGainAF   + phase,   c->pGainF );
 }
 
 void Chip::calibrateUIOffset (int r, int roffset) {

@@ -15,7 +15,9 @@ struct Calibration {
   uint16_t pOffset;
   uint16_t qOffset;
   uint16_t pqGain;
-  uint16_t phi; };
+  uint16_t phi;
+  uint16_t pOffsetF;
+  uint16_t pGainF; };
 
 double toFrequency (uint16_t v);
 double toTemperature (uint16_t v);
