@@ -27,12 +27,16 @@ The other values are as they are reported by the ATM90E32, i.e. without conversi
 With one record every 5 minutes, that's 288 records/day.
 
 We can trade between the number of values stored and the length of the history:
+
+```
            records      # values  daily    rolls   10k flash
          #       size                      every   cycles
 
-1 Mb = 16384    *  64       13    18 kb    56 d    1500y
-        8192    * 128       29    36 kb    28 d     750y
-        4096    * 256       61    72 kb    14 d     375y
+1 Mb = 16384    *  64       13    18 kb    56 d    1500 y
+        8192    * 128       29    36 kb    28 d     750 y
+        4096    * 256       61    72 kb    14 d     375 y
+
+```
 
 Much of what goes in the datastore can be configured via the HTTP interface.
 
