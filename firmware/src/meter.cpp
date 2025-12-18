@@ -186,6 +186,7 @@ esp_err_t calibrate (httpd_req_t *request) {
 uint32_t s2i (const char *s) {
   uint32_t v = 0;
 
+
   if (s[0] == '0' && s[1] == 'x') {
     s += 2;
     while (*s) {
@@ -295,7 +296,19 @@ void load_calibration () {
 esp_err_t clear_energy_accumulators (httpd_req_t *request) {
   web_server::requestPreProcess (request);
 
-  for (int c = 0; c < nb_circuits; c++) {
+  httpd_query_string (request, qs);
+  httpd_query_get_value (request, qs, "c", circuit);
+
+  int first_c, limit_c;
+  if (*circuit == 'a') {
+    first_c = 0;
+    limit_c = nb_circuits; }
+  else {
+    first_c = atoi (circuit);
+    limit_c = first_c + 1; }
+
+
+  for (int c = first_c; c <  limit_c; c++) {
     int a = c2a (c);
     int p = c2p (c);
     last_measurement.atm90e32 [a].phase [p].sum_AP = 0;

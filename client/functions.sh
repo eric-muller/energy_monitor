@@ -26,7 +26,7 @@ function meter-get-last-values () {
 }
 
 function meter-clear-energy-accumulators () {
-    curl --silent "${EEM}/meter/clear-energy-accumulators"
+    curl --silent "${EEM}/meter/clear-energy-accumulators?circuits=${1:-a}"
 }
 
 
